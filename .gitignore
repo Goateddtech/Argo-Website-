@@ -1,0 +1,15 @@
+/node_modules
+/.next/
+/out/
+/build
+*.pem
+.env*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# local design reference screenshots (not part of the app)
+/Insta.png
+/website.png
+/2.png
+/3.png
