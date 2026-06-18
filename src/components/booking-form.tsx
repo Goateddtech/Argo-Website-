@@ -33,7 +33,7 @@ export function BookingForm() {
         <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight text-foreground">
           Request received.
         </h3>
-        <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 max-w-sm font-lora text-sm leading-relaxed text-muted-foreground">
           Thanks — we&apos;ll be in touch within one business day to lock a time
           and a shoot window. Keep an eye on your inbox.
         </p>

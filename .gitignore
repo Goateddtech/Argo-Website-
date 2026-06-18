@@ -13,3 +13,8 @@ next-env.d.ts
 /website.png
 /2.png
 /3.png
+/5.png
+
+# stray dev-server logs
+.devlog.txt
+.deverr.txt

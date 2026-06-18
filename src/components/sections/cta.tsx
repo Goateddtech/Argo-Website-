@@ -23,7 +23,7 @@ export function CTASection() {
                   working.
                 </span>
               </h2>
-              <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-muted-foreground text-pretty">
+              <p className="mx-auto mt-5 max-w-md font-lora text-lg font-medium leading-relaxed text-foreground/85 text-pretty">
                 One call. We&apos;ll map the engine, pick a shoot date, and
                 start turning your expertise into a brand that compounds.
               </p>

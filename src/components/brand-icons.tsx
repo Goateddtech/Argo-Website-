@@ -15,7 +15,7 @@ function Tile({
       role="img"
       aria-label={label}
       className={cn(
-        "relative flex size-[52px] items-center justify-center rounded-2xl shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)] sm:size-16",
+        "relative flex size-[52px] cursor-pointer items-center justify-center rounded-2xl shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.12] hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.9)] sm:size-16",
         className,
       )}
     >

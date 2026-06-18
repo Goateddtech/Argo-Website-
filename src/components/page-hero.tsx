@@ -25,7 +25,7 @@ export function PageHero({
         </Reveal>
         {subtitle && (
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
+            <p className="mt-6 max-w-xl font-lora text-lg font-medium leading-relaxed text-foreground/85 text-pretty">
               {subtitle}
             </p>
           </Reveal>

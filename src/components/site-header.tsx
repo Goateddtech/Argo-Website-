@@ -39,13 +39,13 @@ export function SiteHeader() {
           : "border-b border-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6">
+      <div className="animate-header-in mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6">
         <Link href="/" aria-label="Argo Growth — home" className="shrink-0">
           <ArgoLogo />
         </Link>
 
         {/* desktop nav */}
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex">
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 md:flex">
           {navLinks.map((link) => {
             const active = pathname === link.href;
             return (
@@ -53,13 +53,17 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm transition-colors",
-                  active
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
+                  "group relative font-lora text-[15px] font-semibold tracking-wide transition-colors",
+                  active ? "text-foreground" : "text-foreground/80 hover:text-foreground",
                 )}
               >
                 {link.label}
+                <span
+                  className={cn(
+                    "absolute -bottom-1.5 left-0 h-px bg-primary transition-all duration-300 ease-out",
+                    active ? "w-full" : "w-0 group-hover:w-full",
+                  )}
+                />
               </Link>
             );
           })}
@@ -124,7 +128,7 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3.5 text-lg text-foreground/90 transition-colors hover:bg-white/[0.04]"
+                className="rounded-xl px-4 py-3.5 text-lg text-foreground/90 transition-colors hover:bg-foreground/[0.04]"
               >
                 {link.label}
               </Link>

@@ -56,7 +56,7 @@ export default function AboutPage() {
       <Section>
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr] md:gap-16">
           <Reveal>
-            <div className="space-y-6 text-base leading-relaxed text-muted-foreground text-pretty">
+            <div className="space-y-6 font-lora text-lg font-medium leading-relaxed text-foreground/80 text-pretty">
               <p>
                 Most personal branding is a slide deck and a content calendar
                 handed to a busy person who never had time to film themselves.
@@ -126,7 +126,7 @@ export default function AboutPage() {
           {values.map((v, i) => (
             <Reveal key={v.title} delay={(i % 2) * 0.07}>
               <SpotlightCard className="flex h-full gap-5 rounded-2xl border border-border bg-card p-7">
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary text-primary">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary text-foreground">
                   <v.icon className="size-5" />
                 </div>
                 <div>

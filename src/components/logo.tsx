@@ -1,8 +1,9 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Argo mark — a peak/arch built from two flaring strokes with the brand
- * green dot resting at the base. Recreated as vector from the brand avatar.
+ * Argo mark — a sharp-apex peak/arch with the brand green square resting
+ * inside it. Drawn as a filled shape so the apex stays a true point.
+ * Traced from the official avatar.
  */
 export function ArgoMark({
   className,
@@ -16,24 +17,14 @@ export function ArgoMark({
       viewBox="0 0 100 100"
       fill="none"
       aria-hidden="true"
-      className={cn("h-7 w-7", className)}
+      className={cn("h-9 w-9", className)}
     >
-      {/* left leg */}
       <path
-        d="M50 16 C 39 40, 30 62, 14 86"
-        stroke="currentColor"
-        strokeWidth="9"
-        strokeLinecap="round"
-      />
-      {/* right leg */}
-      <path
-        d="M50 16 C 61 40, 70 62, 86 86"
-        stroke="currentColor"
-        strokeWidth="9"
-        strokeLinecap="round"
+        d="M50 13 L12 88 L27 88 L50 40 L73 88 L88 88 Z"
+        fill="currentColor"
       />
       {withDot && (
-        <rect x="44" y="72" width="12" height="12" rx="2.5" fill="#2fd072" />
+        <rect x="43.5" y="60" width="13" height="13" rx="1.5" fill="#2fd072" />
       )}
     </svg>
   );
@@ -49,11 +40,11 @@ export function ArgoLogo({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-foreground",
+        "inline-flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight text-foreground",
         className,
       )}
     >
-      <ArgoMark className={cn("h-7 w-7 text-foreground", markClassName)} />
+      <ArgoMark className={cn("h-9 w-9 text-foreground", markClassName)} />
       <span className="leading-none">
         Argo<span className="text-muted-foreground"> Growth</span>
       </span>

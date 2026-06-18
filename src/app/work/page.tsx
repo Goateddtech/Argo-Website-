@@ -84,7 +84,7 @@ export default function WorkPage() {
               <p className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 {s.value}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              <p className="mt-2 font-lora text-xs font-medium leading-relaxed text-muted-foreground sm:text-sm">
                 {s.label}
               </p>
             </div>
@@ -98,7 +98,7 @@ export default function WorkPage() {
             <Reveal key={c.handle} delay={(i % 2) * 0.08}>
               <SpotlightCard
                 as="article"
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-white/15"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[0_1px_3px_rgba(16,18,22,0.05)] transition-colors hover:border-foreground/15"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <div
@@ -127,7 +127,7 @@ export default function WorkPage() {
                       {c.handle}
                     </span>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-3 font-lora text-sm leading-relaxed text-muted-foreground">
                     {c.summary}
                   </p>
                   <div className="mt-6 flex flex-wrap gap-2">

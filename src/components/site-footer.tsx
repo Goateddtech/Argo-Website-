@@ -11,7 +11,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
             <ArgoLogo />
-            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-5 font-lora text-sm leading-relaxed text-muted-foreground">
               We turn your expertise into authority — in person, at scale.
               One shoot becomes months of content across every platform that
               matters.

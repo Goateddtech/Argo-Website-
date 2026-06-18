@@ -56,7 +56,7 @@ export default function BookACallPage() {
               <div className="mt-8 space-y-6">
                 {expect.map((e) => (
                   <div key={e.title} className="flex gap-4">
-                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary text-primary">
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary text-foreground">
                       <e.icon className="size-5" />
                     </div>
                     <div>

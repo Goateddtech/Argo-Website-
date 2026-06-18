@@ -121,7 +121,7 @@ export default function ProcessPage() {
                       i % 2 === 1 ? "md:col-start-2" : ""
                     } md:py-8`}
                   >
-                    <div className="absolute left-0 flex size-12 items-center justify-center rounded-xl border border-border bg-secondary text-primary md:left-1/2 md:-translate-x-1/2">
+                    <div className="absolute left-0 flex size-12 items-center justify-center rounded-xl border border-border bg-secondary text-foreground md:left-1/2 md:-translate-x-1/2">
                       <p.icon className="size-5" />
                     </div>
                     <div
@@ -135,7 +135,7 @@ export default function ProcessPage() {
                       <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
                         {p.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      <p className="mt-2 font-lora text-sm leading-relaxed text-muted-foreground">
                         {p.body}
                       </p>
                       <span className="mt-3 inline-block rounded-full border border-border bg-card px-3 py-1 text-xs text-foreground/70">
@@ -157,7 +157,7 @@ export default function ProcessPage() {
             <h2 className="mt-6 font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
               The questions everyone asks.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 font-lora text-sm leading-relaxed text-muted-foreground">
               Still unsure? A quick call clears it up faster than any FAQ.
             </p>
           </div>

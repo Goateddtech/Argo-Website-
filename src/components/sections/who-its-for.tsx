@@ -1,7 +1,7 @@
 import { Rocket, Briefcase, Trophy, LineChart, X, Check } from "lucide-react";
 
 import { Section } from "@/components/section";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 
@@ -31,32 +31,25 @@ const personas = [
 export function WhoItsFor() {
   return (
     <Section className="border-t border-border">
-      <div className="max-w-2xl">
-        <Reveal>
-          <Eyebrow>Who it&apos;s for</Eyebrow>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h2 className="mt-6 font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-            We work with a{" "}
-            <span className="accent-serif font-normal text-foreground">
-              specific kind
-            </span>{" "}
-            of person.
-          </h2>
-        </Reveal>
-      </div>
+      <Reveal>
+        <SectionHeading label="Who it's for">
+          We work with a{" "}
+          <span className="accent-serif text-gradient-primary">specific kind</span>{" "}
+          of person.
+        </SectionHeading>
+      </Reveal>
 
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {personas.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.07}>
-            <SpotlightCard className="group h-full rounded-2xl border border-border bg-card p-7 transition-colors hover:border-primary/30">
-              <div className="flex size-11 items-center justify-center rounded-xl border border-border bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+            <SpotlightCard className="group h-full rounded-2xl border border-border bg-card p-7 shadow-[0_1px_2px_rgba(16,18,22,0.04)] transition-colors hover:border-primary/30">
+              <div className="flex size-11 items-center justify-center rounded-xl border border-border bg-secondary text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <p.icon className="size-5" />
               </div>
               <h3 className="mt-5 text-lg font-semibold tracking-tight text-foreground">
                 {p.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 font-lora text-sm leading-relaxed text-muted-foreground">
                 {p.body}
               </p>
             </SpotlightCard>
@@ -70,7 +63,7 @@ export function WhoItsFor() {
             <div className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-destructive/15 text-destructive">
               <X className="size-4" />
             </div>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="font-lora text-sm leading-relaxed text-muted-foreground">
               <span className="font-medium text-foreground">
                 Chasing vanity metrics?
               </span>{" "}
@@ -81,7 +74,7 @@ export function WhoItsFor() {
             <div className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
               <Check className="size-4" />
             </div>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="font-lora text-sm leading-relaxed text-muted-foreground">
               <span className="font-medium text-foreground">
                 Want leverage?
               </span>{" "}

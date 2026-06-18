@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Hanken_Grotesk, Fraunces } from "next/font/google";
+import { Inter, Cormorant_Garamond, Lora } from "next/font/google";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -15,16 +15,21 @@ const inter = Inter({
   display: "swap",
 });
 
-const hanken = Hanken_Grotesk({
+// Elegant high-contrast serif (closest licensed match to "The Seasons").
+// Used for every heading across the site.
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-hanken",
+  variable: "--font-cormorant",
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const fraunces = Fraunces({
+// Sturdier serif for nav + sub-headings so they read bold and white.
+const lora = Lora({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  style: ["normal", "italic"],
+  variable: "--font-lora",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -51,12 +56,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body
-        className={`${inter.variable} ${hanken.variable} ${fraunces.variable} antialiased`}
+        className={`${inter.variable} ${cormorant.variable} ${lora.variable} antialiased`}
       >
-        {/* global film-grain texture */}
-        <div className="noise pointer-events-none fixed inset-0 z-[1] opacity-[0.025] mix-blend-overlay" />
         <SmoothScroll />
         <ScrollProgress />
         <CursorGlow />
