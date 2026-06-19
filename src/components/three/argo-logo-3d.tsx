@@ -87,6 +87,22 @@ function Mark({ spinSpeed = 0.5 }: { spinSpeed?: number }) {
 }
 
 export default function ArgoLogo3D({ spinSpeed }: { spinSpeed?: number }) {
+  // R3F sizes its <canvas> from the container's getBoundingClientRect at mount.
+  // This canvas mounts inside an opacity:0 / off-centre wrapper, so that first
+  // measure can come back wrong and stick at the 300x150 default. Nudge a few
+  // resize events after mount so R3F re-reads the real box size.
+  React.useEffect(() => {
+    const fire = () => window.dispatchEvent(new Event("resize"));
+    const raf = requestAnimationFrame(fire);
+    const t1 = setTimeout(fire, 120);
+    const t2 = setTimeout(fire, 400);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
+
   return (
     <Canvas
       frameloop="always"
@@ -94,6 +110,7 @@ export default function ArgoLogo3D({ spinSpeed }: { spinSpeed?: number }) {
       dpr={[1, 1.8]}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ background: "transparent" }}
+      resize={{ scroll: false }}
     >
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 4, 5]} intensity={1.4} />

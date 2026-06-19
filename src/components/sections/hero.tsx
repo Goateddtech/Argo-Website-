@@ -37,38 +37,39 @@ export function Hero() {
 
   // mount the heavy 3D canvas only once the user nears its phase
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    if (p > 0.32 && !mount3d) setMount3d(true);
+    if (p > 0.28 && !mount3d) setMount3d(true);
   });
 
   // ---- Phase A: "become the obvious choice" ----
   // Visible immediately on load (mount blur-in handled on the inner h1);
   // these only drive the blur-OUT as the user scrolls away.
-  const aOpacity = useTransform(scrollYProgress, [0.14, 0.26], [1, 0]);
-  const aBlurN = useTransform(scrollYProgress, [0.14, 0.26], [0, 16]);
-  const aY = useTransform(scrollYProgress, [0.14, 0.26], [0, -34]);
+  const aOpacity = useTransform(scrollYProgress, [0.12, 0.22], [1, 0]);
+  const aBlurN = useTransform(scrollYProgress, [0.12, 0.22], [0, 16]);
+  const aY = useTransform(scrollYProgress, [0.12, 0.22], [0, -34]);
   const aBlur = useMotionTemplate`blur(${aBlurN}px)`;
 
   // ---- Phase B: "in your industry" ----
-  const bOpacity = useTransform(scrollYProgress, [0.3, 0.36, 0.5, 0.58], [0, 1, 1, 0]);
-  const bBlurN = useTransform(scrollYProgress, [0.3, 0.36, 0.5, 0.58], [16, 0, 0, 16]);
-  const bY = useTransform(scrollYProgress, [0.3, 0.36, 0.5, 0.58], [34, 0, 0, -34]);
+  const bOpacity = useTransform(scrollYProgress, [0.24, 0.3, 0.4, 0.46], [0, 1, 1, 0]);
+  const bBlurN = useTransform(scrollYProgress, [0.24, 0.3, 0.4, 0.46], [16, 0, 0, 16]);
+  const bY = useTransform(scrollYProgress, [0.24, 0.3, 0.4, 0.46], [34, 0, 0, -34]);
   const bBlur = useMotionTemplate`blur(${bBlurN}px)`;
 
-  // ---- Phase C: 3D logo grows in (once), holds, then glides left ----
+  // ---- Phase C: 3D logo fades in, holds centred, then glides left ----
   // Spring-smooth the scroll signal so the reveal is buttery, not jumpy.
+  // NOTE: no CSS scale on the canvas's box — scaling its parent corrupts
+  // R3F's getBoundingClientRect sizing and makes the canvas pop small->big.
   const smooth = useSpring(scrollYProgress, {
     stiffness: 140,
     damping: 32,
     mass: 0.4,
   });
 
-  const logoOpacity = useTransform(smooth, [0.48, 0.6], [0, 1]);
-  // subtle grow that settles to full size early, then holds for the rest
-  const logoScale = useTransform(smooth, [0.48, 0.62], [0.82, 1]);
-  const logoX = useTransform(smooth, [0.78, 1], ["0%", "-56%"]);
+  const logoOpacity = useTransform(smooth, [0.46, 0.56], [0, 1]);
+  // % is relative to the 420px logo box (not the viewport) — keeps it on-screen
+  const logoX = useTransform(smooth, [0.7, 1], ["0%", "-60%"]);
 
-  const copyOpacity = useTransform(smooth, [0.84, 0.96], [0, 1]);
-  const copyX = useTransform(smooth, [0.84, 0.96], [40, 0]);
+  const copyOpacity = useTransform(smooth, [0.78, 0.92], [0, 1]);
+  const copyX = useTransform(smooth, [0.78, 0.92], [40, 0]);
 
   const cueOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
 
@@ -99,7 +100,7 @@ export function Hero() {
   }
 
   return (
-    <section ref={ref} className="relative h-[360vh]">
+    <section ref={ref} className="relative h-[260vh]">
       <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
         {/* ambient backdrop */}
         <div className="raycast-aurora pointer-events-none absolute inset-x-0 top-0 h-[720px] opacity-70" />
@@ -138,14 +139,14 @@ export function Hero() {
           </motion.h2>
         </div>
 
-        {/* Phase C — 3D logo (spins in, slides left) */}
-        <motion.div
-          style={{ opacity: logoOpacity }}
-          className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        >
+        {/* Phase C — 3D logo: holds centred, then translates left. Only
+            opacity + translateX on the box (translate doesn't corrupt R3F's
+            getBoundingClientRect sizing, scale does) → stable 420px, no
+            small/big popping. */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <motion.div
-            style={{ x: logoX, scale: logoScale }}
-            className="h-[440px] w-[440px] max-w-[78vw]"
+            style={{ opacity: logoOpacity, x: logoX }}
+            className="h-[420px] w-[420px] max-w-[78vw]"
           >
             {mount3d ? (
               <ArgoLogo3D spinSpeed={0.6} />
@@ -158,7 +159,7 @@ export function Hero() {
               </div>
             )}
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Phase C — final copy, reveals on the right */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 lg:justify-end lg:pr-[6vw] max-lg:items-end max-lg:pb-24">
