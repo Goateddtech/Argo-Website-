@@ -18,3 +18,6 @@ next-env.d.ts
 # stray dev-server logs
 .devlog.txt
 .deverr.txt
+
+# Brainstorming visual companion
+.superpowers/

@@ -24,13 +24,13 @@ export function SpotlightCard({
   }
 
   const Component = Tag as React.ElementType;
-  return (
-    <Component
-      ref={ref}
-      onMouseMove={handleMove}
-      className={cn("spotlight-card", className)}
-    >
-      {children}
-    </Component>
+  return React.createElement(
+    Component,
+    {
+      ref,
+      onMouseMove: handleMove,
+      className: cn("spotlight-card", className),
+    },
+    children,
   );
 }

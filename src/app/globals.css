@@ -4,40 +4,41 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Argo Growth — dark grey, editorial design system.
-  Charcoal canvas, off-white ink, restrained ombre-green accents.
+  Argo Growth — monochrome glass design system.
+  Near-black canvas, off-white ink, liquid-glass surfaces with refraction.
+  Green is demoted to rare, blurred accents (metric pills, faint glows) only.
 */
 :root {
-  --background: #1a1c1f;
-  --foreground: #f3f4f5;
+  --background: #08090b;
+  --foreground: #f4f5f7;
 
-  --card: #212327;
-  --card-foreground: #f3f4f5;
+  --card: #101113;
+  --card-foreground: #f4f5f7;
 
-  --popover: #212327;
-  --popover-foreground: #f3f4f5;
+  --popover: #0e0f11;
+  --popover-foreground: #f4f5f7;
 
-  /* emerald — used sparingly, often as an ombre gradient */
+  /* emerald — reserved for blurred accents & metric pills, never headings */
   --primary: #2fd072;
   --primary-foreground: #06140c;
 
-  --secondary: #2a2c30;
-  --secondary-foreground: #f3f4f5;
+  --secondary: #16181b;
+  --secondary-foreground: #f4f5f7;
 
-  --muted: #26282c;
-  --muted-foreground: #b9bdc4;
+  --muted: #131517;
+  --muted-foreground: #9a9fa6;
 
-  --accent: #2a2c30;
-  --accent-foreground: #f3f4f5;
+  --accent: #16181b;
+  --accent-foreground: #f4f5f7;
 
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
 
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.14);
-  --ring: #2fd072;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(255, 255, 255, 0.28);
 
-  --radius: 0.85rem;
+  --radius: 0.9rem;
 }
 
 @theme inline {
@@ -69,9 +70,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
-  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -97,12 +98,13 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--primary) 30%, transparent);
+    background: rgba(255, 255, 255, 0.16);
     color: #fff;
   }
 
@@ -114,12 +116,12 @@
     background: var(--background);
   }
   ::-webkit-scrollbar-thumb {
-    background: #34383e;
+    background: #26282c;
     border-radius: 999px;
     border: 3px solid var(--background);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #41464d;
+    background: #34373c;
   }
 }
 
@@ -131,42 +133,108 @@
     text-wrap: pretty;
   }
 
-  /* faint editorial grid backdrop */
+  /* faint structural grid backdrop */
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
   .bg-dotgrid {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
     background-size: 22px 22px;
   }
 
-  /* faint green wash */
-  .glow-primary {
-    background: radial-gradient(
-      60% 60% at 50% 0%,
-      color-mix(in srgb, var(--primary) 14%, transparent) 0%,
+  /* ===== Liquid glass ===== */
+  .glass {
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.02) 55%
+    );
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+      0 24px 60px -28px rgba(0, 0, 0, 0.8);
+  }
+
+  /* stronger glass for the floating nav */
+  .glass-nav {
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.09),
+      rgba(255, 255, 255, 0.03) 60%
+    );
+    backdrop-filter: blur(22px) saturate(1.6);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 0 24px rgba(255, 255, 255, 0.04),
+      0 16px 40px -18px rgba(0, 0, 0, 0.7);
+  }
+
+  /* refraction: a moving specular sheen across a glass surface */
+  .refract {
+    position: relative;
+    overflow: hidden;
+  }
+  .refract::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.14) 46%,
+      rgba(255, 255, 255, 0.04) 54%,
       transparent 70%
     );
+    transform: translateX(-120%);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .refract:hover::after {
+    transform: translateX(120%);
   }
 
   /* light ink gradient for large headings */
   .text-gradient {
-    background: linear-gradient(180deg, #ffffff 0%, #9aa1ab 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #98a0ac 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* the signature ombre green — reserved for a few moments */
+  /* refined silver — replaces the old green heading gradient everywhere */
   .text-gradient-primary {
-    background: linear-gradient(135deg, #6cf3a3 0%, #2fd072 55%, #15a35a 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #c9ced6 45%, #8b929c 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  /* the rare intentional green — soft, used on a few words/metrics */
+  .text-accent-green {
+    background: linear-gradient(135deg, #9bf0c0 0%, #2fd072 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* faint blurred green wash */
+  .glow-primary {
+    background: radial-gradient(
+      55% 55% at 50% 0%,
+      color-mix(in srgb, var(--primary) 12%, transparent) 0%,
+      transparent 72%
+    );
+    filter: blur(6px);
   }
 
   .mask-fade-x {
@@ -186,17 +254,17 @@
     );
   }
 
-  /* elegant serif italic accent */
+  /* elegant serif italic accent (Fraunces) */
   .accent-serif {
     font-family: var(--font-serif);
     font-style: italic;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: 0;
   }
 
-  /* Lora — nav + sub-headings, meant to read bold and white */
+  /* legacy hook — now points at the sans system so old markup stays clean */
   .font-lora {
-    font-family: var(--font-lora), ui-serif, Georgia, serif;
+    font-family: var(--font-sans);
   }
 
   /* hairline gradient border */
@@ -211,8 +279,8 @@
     padding: 1px;
     background: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.14),
-      rgba(255, 255, 255, 0.02) 45%
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.02) 50%
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -222,23 +290,24 @@
     pointer-events: none;
   }
 
-  /* soft green ombre wash for ambient sections */
+  /* ambient wash — cool neutral with a faint blurred green hint */
   .raycast-aurora {
     background:
       radial-gradient(
-        48% 42% at 16% 6%,
-        color-mix(in srgb, var(--primary) 15%, transparent),
+        50% 44% at 18% 4%,
+        rgba(255, 255, 255, 0.06),
         transparent 72%
       ),
       radial-gradient(
-        46% 46% at 86% 0%,
-        color-mix(in srgb, var(--primary) 8%, transparent),
-        transparent 72%
+        46% 46% at 84% 0%,
+        color-mix(in srgb, var(--primary) 7%, transparent),
+        transparent 70%
       );
+    filter: blur(4px);
   }
 }
 
-/* Cards that catch a soft green spotlight under the cursor */
+/* Cards that catch a soft neutral spotlight under the cursor */
 .spotlight-card {
   position: relative;
   isolation: isolate;
@@ -252,7 +321,7 @@
   transition: opacity 0.35s ease;
   background: radial-gradient(
     260px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--primary) 13%, transparent),
+    rgba(255, 255, 255, 0.08),
     transparent 60%
   );
   z-index: -1;
@@ -271,7 +340,7 @@
   transition: opacity 0.35s ease;
   background: radial-gradient(
     260px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--primary) 50%, transparent),
+    rgba(255, 255, 255, 0.35),
     transparent 55%
   );
   -webkit-mask:
@@ -335,4 +404,25 @@
 
 .animate-header-in {
   animation: header-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* slow shine sweep used on platform logos */
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(160%) skewX(-18deg);
+  }
+}
+
+/* swirling vortex used in the black->white "Gap" transition */
+@keyframes vortex-spin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
 }

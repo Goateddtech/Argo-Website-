@@ -33,7 +33,7 @@ export function CursorGlow() {
       style={{ x: sx, y: sy }}
       className="pointer-events-none fixed left-0 top-0 z-0 h-[500px] w-[500px] rounded-full opacity-70 blur-2xl"
     >
-      <div className="h-full w-full rounded-full bg-[radial-gradient(circle,rgba(47,208,114,0.10),rgba(47,208,114,0.04)_45%,transparent_70%)]" />
+      <div className="h-full w-full rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.07),rgba(47,208,114,0.05)_42%,transparent_70%)]" />
     </motion.div>
   );
 }

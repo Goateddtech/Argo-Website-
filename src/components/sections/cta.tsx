@@ -8,24 +8,26 @@ import { siteConfig } from "@/lib/site";
 
 export function CTASection() {
   return (
-    <section className="relative overflow-hidden py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-background py-24 sm:py-32">
+      {/* ease the white -> dark handoff coming out of "The Gap" */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/90 to-transparent" />
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center sm:px-12 sm:py-24">
+          <div className="glass refract relative overflow-hidden rounded-3xl px-6 py-16 text-center sm:px-12 sm:py-24">
             <div className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(60%_60%_at_50%_40%,#000,transparent)]" />
             <div className="glow-primary pointer-events-none absolute inset-x-0 top-0 h-full" />
 
             <div className="relative mx-auto max-w-2xl">
               <ArgoMark className="mx-auto h-12 w-12 text-foreground" />
-              <h2 className="mt-8 font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+              <h2 className="mt-8 font-sans text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
                 Your authority should already be{" "}
-                <span className="accent-serif font-normal text-gradient-primary">
+                <span className="accent-serif font-normal text-accent-green">
                   working.
                 </span>
               </h2>
-              <p className="mx-auto mt-5 max-w-md font-lora text-lg font-medium leading-relaxed text-foreground/85 text-pretty">
-                One call. We&apos;ll map the engine, pick a shoot date, and
-                start turning your expertise into a brand that compounds.
+              <p className="mx-auto mt-5 max-w-md text-lg font-medium leading-relaxed text-foreground/75 text-pretty">
+                One call. We&apos;ll map the engine, pick a shoot date, and start
+                turning your expertise into a brand that compounds.
               </p>
               <div className="mt-9 flex justify-center">
                 <Button asChild size="lg">

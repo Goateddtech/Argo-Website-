@@ -1,114 +1,208 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useMotionTemplate,
+  useMotionValueEvent,
+  useReducedMotion,
+} from "framer-motion";
 
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
+import { ArgoMark } from "@/components/logo";
 
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const ArgoLogo3D = dynamic(() => import("@/components/three/argo-logo-3d"), {
+  ssr: false,
+  loading: () => (
+    <ArgoMark className="h-40 w-40 animate-pulse text-foreground/30" withDot={false} />
+  ),
+});
 
 export function Hero() {
   const reduce = useReducedMotion();
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [mount3d, setMount3d] = React.useState(false);
 
-  const container: Variants = {
-    hidden: {},
-    show: {
-      transition: { staggerChildren: 0.14, delayChildren: 0.1 },
-    },
-  };
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end end"],
+  });
 
-  const item: Variants = {
-    hidden: {
-      opacity: 0,
-      y: reduce ? 0 : 24,
-      filter: reduce ? "blur(0px)" : "blur(12px)",
-    },
-    show: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { duration: 1, ease: EASE },
-    },
-  };
+  // mount the heavy 3D canvas only once the user nears its phase
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (p > 0.32 && !mount3d) setMount3d(true);
+  });
 
-  return (
-    <section className="relative flex min-h-[92vh] items-center justify-center overflow-hidden pt-24">
-      {/* ambient backdrop — restrained for a formal feel */}
-      <div className="raycast-aurora pointer-events-none absolute inset-x-0 top-0 h-[680px] opacity-60" />
-      <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(65%_55%_at_50%_35%,#000_10%,transparent_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-background to-transparent" />
+  // ---- Phase A: "become the obvious choice" ----
+  // Visible immediately on load (mount blur-in handled on the inner h1);
+  // these only drive the blur-OUT as the user scrolls away.
+  const aOpacity = useTransform(scrollYProgress, [0.14, 0.26], [1, 0]);
+  const aBlurN = useTransform(scrollYProgress, [0.14, 0.26], [0, 16]);
+  const aY = useTransform(scrollYProgress, [0.14, 0.26], [0, -34]);
+  const aBlur = useMotionTemplate`blur(${aBlurN}px)`;
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="relative mx-auto max-w-4xl px-5 text-center sm:px-6"
-      >
-        <motion.div
-          variants={item}
-          className="mb-8 flex items-center justify-center gap-3.5"
-        >
-          <span className="h-px w-8 bg-primary/50" />
-          <span className="font-lora text-sm font-bold uppercase tracking-[0.34em] text-foreground sm:text-base">
-            Personal Branding Studio
-          </span>
-          <span className="h-px w-8 bg-primary/50" />
-        </motion.div>
+  // ---- Phase B: "in your industry" ----
+  const bOpacity = useTransform(scrollYProgress, [0.3, 0.36, 0.5, 0.58], [0, 1, 1, 0]);
+  const bBlurN = useTransform(scrollYProgress, [0.3, 0.36, 0.5, 0.58], [16, 0, 0, 16]);
+  const bY = useTransform(scrollYProgress, [0.3, 0.36, 0.5, 0.58], [34, 0, 0, -34]);
+  const bBlur = useMotionTemplate`blur(${bBlurN}px)`;
 
-        <motion.h1
-          variants={item}
-          className="font-serif text-5xl font-medium leading-[1.04] tracking-tight text-balance text-foreground sm:text-7xl lg:text-[5.75rem]"
-        >
+  // ---- Phase C: 3D logo grows in (once), holds, then glides left ----
+  // Spring-smooth the scroll signal so the reveal is buttery, not jumpy.
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 32,
+    mass: 0.4,
+  });
+
+  const logoOpacity = useTransform(smooth, [0.48, 0.6], [0, 1]);
+  // subtle grow that settles to full size early, then holds for the rest
+  const logoScale = useTransform(smooth, [0.48, 0.62], [0.82, 1]);
+  const logoX = useTransform(smooth, [0.78, 1], ["0%", "-56%"]);
+
+  const copyOpacity = useTransform(smooth, [0.84, 0.96], [0, 1]);
+  const copyX = useTransform(smooth, [0.84, 0.96], [40, 0]);
+
+  const cueOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
+
+  // Reduced motion / no-JS friendly static hero
+  if (reduce) {
+    return (
+      <section className="relative flex min-h-[92vh] flex-col items-center justify-center overflow-hidden px-5 pt-24 text-center">
+        <div className="raycast-aurora pointer-events-none absolute inset-x-0 top-0 h-[680px] opacity-60" />
+        <h1 className="font-sans text-5xl font-semibold leading-[1.03] tracking-tight text-balance sm:text-7xl">
           Become the obvious choice
-          <br className="hidden sm:block" />{" "}
-          in your <span className="italic text-gradient-primary">industry</span>.
-        </motion.h1>
-
-        <motion.p
-          variants={item}
-          className="mx-auto mt-8 max-w-lg font-lora text-lg font-medium leading-relaxed text-foreground/85 text-pretty"
-        >
-          We turn your expertise into authority. Produced in person,
-          distributed everywhere.
-        </motion.p>
-
-        <motion.div
-          variants={item}
-          className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
-        >
+          <br /> in your{" "}
+          <span className="accent-serif text-accent-green">industry</span>.
+        </h1>
+        <p className="mt-8 max-w-lg text-lg text-foreground/70">
+          We turn your expertise into authority. Produced in person, distributed
+          everywhere.
+        </p>
+        <div className="mt-10">
           <Button asChild size="lg">
             <Link href={siteConfig.ctaHref}>
               {siteConfig.cta}
               <ArrowRight />
             </Link>
           </Button>
-          <Link
-            href="/work"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            See the work →
-          </Link>
-        </motion.div>
-      </motion.div>
-
-      {/* scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        aria-hidden
-      >
-        <div className="flex h-9 w-5 items-start justify-center rounded-full border border-border p-1.5">
-          <motion.span
-            animate={reduce ? {} : { y: [0, 7, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="h-1.5 w-1 rounded-full bg-muted-foreground"
-          />
         </div>
-      </motion.div>
+      </section>
+    );
+  }
+
+  return (
+    <section ref={ref} className="relative h-[360vh]">
+      <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
+        {/* ambient backdrop */}
+        <div className="raycast-aurora pointer-events-none absolute inset-x-0 top-0 h-[720px] opacity-70" />
+        <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(60%_50%_at_50%_40%,#000_10%,transparent_100%)]" />
+        {/* blurred green accent glow behind the logo */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(47,208,114,0.16),transparent_62%)] blur-2xl" />
+
+        {/* Phase A — appears immediately on load, blurs out on scroll */}
+        <div className="absolute inset-0 flex items-center justify-center px-5">
+          <motion.div
+            style={{ opacity: aOpacity, filter: aBlur, y: aY }}
+            className="max-w-4xl"
+          >
+            <motion.h1
+              initial={{ opacity: 0, filter: "blur(16px)", y: 26 }}
+              animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+              transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+              className="pb-[0.12em] text-center font-sans text-5xl font-semibold leading-[1.08] tracking-tight text-balance text-foreground sm:text-7xl lg:text-[5.5rem]"
+            >
+              Become the <span className="text-gradient-primary">obvious</span>{" "}
+              choice
+            </motion.h1>
+          </motion.div>
+        </div>
+
+        {/* Phase B */}
+        <div className="absolute inset-0 flex items-center justify-center px-5">
+          <motion.h2
+            style={{ opacity: bOpacity, filter: bBlur, y: bY }}
+            className="max-w-4xl pb-[0.22em] text-center font-sans text-5xl font-semibold leading-[1.12] tracking-tight text-balance text-foreground sm:text-7xl lg:text-[5.5rem]"
+          >
+            in your{" "}
+            <span className="accent-serif font-normal text-accent-green">
+              industry
+            </span>
+          </motion.h2>
+        </div>
+
+        {/* Phase C — 3D logo (spins in, slides left) */}
+        <motion.div
+          style={{ opacity: logoOpacity }}
+          className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        >
+          <motion.div
+            style={{ x: logoX, scale: logoScale }}
+            className="h-[440px] w-[440px] max-w-[78vw]"
+          >
+            {mount3d ? (
+              <ArgoLogo3D spinSpeed={0.6} />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center">
+                <ArgoMark
+                  className="h-40 w-40 text-foreground/40"
+                  withDot={false}
+                />
+              </div>
+            )}
+          </motion.div>
+        </motion.div>
+
+        {/* Phase C — final copy, reveals on the right */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 lg:justify-end lg:pr-[6vw] max-lg:items-end max-lg:pb-24">
+          <motion.div
+            style={{ opacity: copyOpacity, x: copyX }}
+            className="pointer-events-auto max-w-sm text-left max-lg:text-center"
+          >
+            <p className="font-sans text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              We make you the{" "}
+              <span className="accent-serif font-normal text-accent-green">
+                obvious
+              </span>{" "}
+              choice.
+            </p>
+            <p className="mt-4 text-base text-foreground/65">
+              Expertise into authority — produced in person, distributed
+              everywhere.
+            </p>
+            <div className="mt-7 flex gap-3 max-lg:justify-center">
+              <Button asChild size="lg">
+                <Link href={siteConfig.ctaHref}>
+                  {siteConfig.cta}
+                  <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* scroll cue */}
+        <motion.div
+          style={{ opacity: cueOpacity }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          aria-hidden
+        >
+          <div className="flex h-9 w-5 items-start justify-center rounded-full border border-border p-1.5">
+            <motion.span
+              animate={{ y: [0, 7, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+              className="h-1.5 w-1 rounded-full bg-muted-foreground"
+            />
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

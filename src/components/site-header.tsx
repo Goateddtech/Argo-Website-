@@ -31,16 +31,26 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled
-          ? "border-b border-border bg-background/80 backdrop-blur-xl"
-          : "border-b border-transparent",
-      )}
-    >
-      <div className="animate-header-in mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6">
-        <Link href="/" aria-label="Argo Growth — home" className="shrink-0">
+    <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-3 sm:pt-4">
+      <div
+        className={cn(
+          "animate-header-in glass-nav relative flex w-full items-center justify-between rounded-full transition-all duration-700 ease-out",
+          scrolled
+            ? "h-14 max-w-5xl pl-5 pr-3 shadow-[0_22px_50px_-22px_rgba(0,0,0,0.85)]"
+            : "h-[4.75rem] max-w-6xl pl-7 pr-4",
+        )}
+      >
+        {/* top specular edge */}
+        <span className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+
+        <Link
+          href="/"
+          aria-label="Argo Growth — home"
+          className={cn(
+            "shrink-0 origin-left transition-transform duration-700 ease-out",
+            scrolled ? "scale-100" : "scale-110",
+          )}
+        >
           <ArgoLogo />
         </Link>
 
@@ -53,14 +63,16 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "group relative font-lora text-[15px] font-semibold tracking-wide transition-colors",
-                  active ? "text-foreground" : "text-foreground/80 hover:text-foreground",
+                  "group relative text-[14px] font-medium tracking-wide transition-colors",
+                  active
+                    ? "text-foreground"
+                    : "text-foreground/70 hover:text-foreground",
                 )}
               >
                 {link.label}
                 <span
                   className={cn(
-                    "absolute -bottom-1.5 left-0 h-px bg-primary transition-all duration-300 ease-out",
+                    "absolute -bottom-1.5 left-0 h-px bg-white/70 transition-all duration-300 ease-out",
                     active ? "w-full" : "w-0 group-hover:w-full",
                   )}
                 />
@@ -70,7 +82,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden md:block">
-          <Button asChild size="sm">
+          <Button asChild size="sm" variant="light" className="rounded-full">
             <Link href={siteConfig.ctaHref}>
               {siteConfig.cta}
               <ArrowRight />
@@ -83,7 +95,7 @@ export function SiteHeader() {
           type="button"
           aria-label="Open menu"
           onClick={() => setOpen(true)}
-          className="inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground md:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-foreground md:hidden"
         >
           <Menu className="size-5" />
         </button>
@@ -106,7 +118,7 @@ export function SiteHeader() {
         />
         <div
           className={cn(
-            "absolute right-0 top-0 flex h-full w-[82%] max-w-sm flex-col border-l border-border bg-card transition-transform duration-300",
+            "glass absolute right-0 top-0 flex h-full w-[82%] max-w-sm flex-col transition-transform duration-300",
             open ? "translate-x-0" : "translate-x-full",
           )}
         >
@@ -116,7 +128,7 @@ export function SiteHeader() {
               type="button"
               aria-label="Close menu"
               onClick={() => setOpen(false)}
-              className="inline-flex size-10 items-center justify-center rounded-full border border-border"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-white/15"
             >
               <X className="size-5" />
             </button>
@@ -136,7 +148,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="mt-auto border-t border-border p-5">
-            <Button asChild size="lg" className="w-full">
+            <Button asChild size="lg" variant="light" className="w-full">
               <Link href={siteConfig.ctaHref} onClick={() => setOpen(false)}>
                 {siteConfig.cta}
                 <ArrowRight />

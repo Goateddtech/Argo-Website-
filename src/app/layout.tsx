@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Cormorant_Garamond, Lora } from "next/font/google";
+import { Inter_Tight, Fraunces } from "next/font/google";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -9,27 +9,20 @@ import { CursorGlow } from "@/components/providers/cursor-glow";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
+// Primary type system — tight, modern, Apple-clean. UI, body, most headlines.
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-inter-tight",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-// Elegant high-contrast serif (closest licensed match to "The Seasons").
-// Used for every heading across the site.
-const cormorant = Cormorant_Garamond({
+// Editorial accent — refined modern serif for select headline moments.
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-cormorant",
+  variable: "--font-fraunces",
   weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
-  display: "swap",
-});
-
-// Sturdier serif for nav + sub-headings so they read bold and white.
-const lora = Lora({
-  subsets: ["latin"],
-  variable: "--font-lora",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -58,7 +51,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${cormorant.variable} ${lora.variable} antialiased`}
+        className={`${interTight.variable} ${fraunces.variable} antialiased`}
       >
         <SmoothScroll />
         <ScrollProgress />

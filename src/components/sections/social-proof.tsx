@@ -27,25 +27,22 @@ const rowB: Proof[] = [
 
 function ProofCard({ p }: { p: Proof }) {
   return (
-    <article className="relative h-44 w-72 shrink-0 overflow-hidden rounded-2xl border border-border bg-card sm:h-48 sm:w-80">
-      <div className={cn("absolute inset-0 bg-gradient-to-br", p.gradient)} />
-      <div className="absolute inset-0 bg-dotgrid opacity-30" />
-      <Quote className="absolute right-4 top-4 size-7 text-foreground/15" />
+    <article className="glass relative h-44 w-72 shrink-0 overflow-hidden rounded-2xl sm:h-48 sm:w-80">
+      <div className="absolute inset-0 bg-dotgrid opacity-15" />
+      <Quote className="absolute right-4 top-4 size-7 text-foreground/10" />
 
       <div className="absolute inset-0 flex flex-col justify-between p-5">
         <div className="flex items-center gap-3">
-          <div className="flex size-11 items-center justify-center rounded-full border border-border bg-background/60 text-sm font-semibold text-foreground backdrop-blur">
+          <div className="flex size-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-foreground backdrop-blur">
             {p.handle.replace(/[@.]/g, "").slice(0, 2).toUpperCase()}
           </div>
           <div>
-            <p className="font-lora text-sm font-semibold text-foreground">
-              {p.handle}
-            </p>
+            <p className="text-sm font-semibold text-foreground">{p.handle}</p>
             <p className="text-xs text-muted-foreground">{p.role}</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 self-start rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary">
+        <div className="flex items-center gap-2 self-start rounded-full border border-primary/25 bg-primary/[0.08] px-3 py-1.5 text-sm font-medium text-primary shadow-[0_0_24px_-6px_rgba(47,208,114,0.5)]">
           <TrendingUp className="size-4" />
           {p.metric}
         </div>
@@ -90,15 +87,15 @@ function Row({
 
 export function SocialProof() {
   return (
-    <section className="border-y border-border py-20 sm:py-24">
+    <section className="relative border-y border-white/5 bg-[#050506] py-20 sm:py-24">
       <div className="mx-auto mb-12 max-w-3xl px-5 text-center sm:px-6">
-        <h2 className="font-display text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+        <h2 className="font-sans text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
           Trusted by people who{" "}
-          <span className="accent-serif text-gradient-primary">
+          <span className="accent-serif font-normal text-accent-green">
             compound in public
           </span>
         </h2>
-        <p className="mt-4 font-lora text-lg font-medium text-foreground/85 text-pretty">
+        <p className="mt-4 text-lg font-medium text-foreground/75 text-pretty">
           Founders, operators and investors who turned a single shoot into a
           brand that keeps earning attention.
         </p>

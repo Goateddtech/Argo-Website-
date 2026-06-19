@@ -1,27 +1,35 @@
 import { cn } from "@/lib/utils";
 
-/** Glossy, 3D-ish app-icon tiles for the platform pill. */
+/** Glossy 3D app-icon tiles with a continuous specular shine sweep. */
 function Tile({
   children,
   className,
   label,
+  delay = 0,
 }: {
   children: React.ReactNode;
   className?: string;
   label: string;
+  delay?: number;
 }) {
   return (
     <div
       role="img"
       aria-label={label}
       className={cn(
-        "relative flex size-[52px] cursor-pointer items-center justify-center rounded-2xl shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.12] hover:shadow-[0_16px_36px_-10px_rgba(0,0,0,0.9)] sm:size-16",
+        "relative flex size-[52px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl shadow-[0_10px_26px_-8px_rgba(0,0,0,0.85),inset_0_-2px_6px_rgba(0,0,0,0.35)] transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.12] hover:shadow-[0_20px_42px_-10px_rgba(0,0,0,0.95)] sm:size-16",
         className,
       )}
     >
       {/* glossy top highlight */}
-      <span className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-white/25 to-transparent opacity-60" />
-      {children}
+      <span className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-b from-white/30 via-white/5 to-transparent opacity-70" />
+      {/* moving specular shine */}
+      <span
+        aria-hidden
+        style={{ animationDelay: `${delay}s` }}
+        className="pointer-events-none absolute -inset-y-2 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/45 to-transparent [animation:shine-sweep_5s_ease-in-out_infinite]"
+      />
+      <span className="relative">{children}</span>
     </div>
   );
 }
@@ -30,6 +38,7 @@ export function InstagramTile() {
   return (
     <Tile
       label="Instagram"
+      delay={0}
       className="bg-[linear-gradient(135deg,#feda75_0%,#fa7e1e_28%,#d62976_56%,#962fbf_78%,#4f5bd5_100%)]"
     >
       <svg
@@ -61,7 +70,7 @@ export function InstagramTile() {
 
 export function LinkedInTile() {
   return (
-    <Tile label="LinkedIn" className="bg-[#0a66c2]">
+    <Tile label="LinkedIn" delay={1.2} className="bg-[#0a66c2]">
       <svg
         viewBox="0 0 448 512"
         fill="currentColor"
@@ -75,7 +84,7 @@ export function LinkedInTile() {
 
 export function YouTubeTile() {
   return (
-    <Tile label="YouTube" className="bg-[#ff0000]">
+    <Tile label="YouTube" delay={2.4} className="bg-[#ff0000]">
       <svg
         viewBox="0 0 24 24"
         fill="currentColor"
@@ -91,6 +100,7 @@ export function XTile() {
   return (
     <Tile
       label="X"
+      delay={3.6}
       className="bg-[#0a0a0a] ring-1 ring-inset ring-white/15"
     >
       <svg

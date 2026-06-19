@@ -40,13 +40,13 @@ export function ArgoLogo({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight text-foreground",
+        "inline-flex items-center gap-2.5 font-sans text-[1.35rem] font-semibold tracking-tight text-foreground",
         className,
       )}
     >
-      <ArgoMark className={cn("h-9 w-9 text-foreground", markClassName)} />
+      <ArgoMark className={cn("h-8 w-8 text-foreground", markClassName)} />
       <span className="leading-none">
-        Argo<span className="text-muted-foreground"> Growth</span>
+        Argo<span className="font-medium text-muted-foreground"> Growth</span>
       </span>
     </span>
   );
